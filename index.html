@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbitalis Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #000814, #001d3d 70%, #003566);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      color: #d6f0ff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      height: 100%;
+      width: 100%;
+      padding-bottom: 80px;
+      box-sizing: border-box;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #00d4ff, #0077ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 25px rgba(0, 150, 255, 0.6);
+    }
+
+    p {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-bottom: 2rem;
+      color: #b7e1ff;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #0096ff, #005eff);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 12px 35px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 153, 255, 0.6), 0 0 40px rgba(0, 102, 255, 0.3);
+      margin: 10px 0;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px rgba(0, 200, 255, 0.8);
+    }
+
+    .btn-locked {
+      background: rgba(0, 40, 80, 0.5);
+      border: 1px solid rgba(0, 80, 150, 0.5);
+      color: #7a9bbf;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      width: 100%;
+      background: rgba(0, 15, 35, 0.8);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(0, 100, 255, 0.3);
+      padding: 10px 0;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #a9d8ff;
+      font-size: 0.9rem;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .nav-btn svg {
+      width: 26px;
+      height: 26px;
+      margin-bottom: 4px;
+      fill: #00bfff;
+    }
+
+    .nav-btn.active {
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .profile-card {
+      background: rgba(0, 20, 50, 0.7);
+      border: 1px solid rgba(0, 120, 255, 0.3);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0, 120, 255, 0.3);
+      width: 85%;
+      max-width: 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .profile-card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 2px solid #00bfff;
+      box-shadow: 0 0 15px rgba(0, 180, 255, 0.5);
+      object-fit: cover;
+    }
+
+    .profile-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #bfe8ff;
+      margin-top: 10px;
+    }
+
+    .inventory {
+      background: rgba(0, 25, 60, 0.6);
+      border: 1px solid rgba(0, 120, 255, 0.3);
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0, 120, 255, 0.3);
+      width: 85%;
+      max-width: 350px;
+      margin-top: 25px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .inventory h2 {
+      font-size: 1.2rem;
+      color: #a9d8ff;
+      margin-bottom: 10px;
+    }
+
+    .inventory p {
+      font-size: 0.95rem;
+      color: #7fbfff;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <!-- Главная страница -->
+  <div id="page-play" class="page active">
+    <h1>🎮 Игры</h1>
+    <button class="btn" onclick="showPage('rocket', null)">🚀 Ракета</button>
+    <button class="btn btn-locked">🔒 Недоступна</button>
+  </div>
+
+  <!-- Ракета -->
+  <div id="page-rocket" class="page">
+    <h1>🚀 Ракета</h1>
+    <p>Добро пожаловать в игру Ракета!</p>
+    <button class="btn" onclick="showPage('play', null)">⬅ Назад</button>
+  </div>
+
+  <!-- Кейсы -->
+  <div id="page-cases" class="page">
+    <h1>🎁 Кейсы</h1>
+  </div>
+
+  <!-- Профиль -->
+  <div id="page-profile" class="page">
+    <div class="profile-card">
+      <img id="user-photo" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="avatar">
+      <div class="profile-name" id="user-name">Загрузка...</div>
+    </div>
+    <div class="inventory">
+      <h2>🎒 Инвентарь</h2>
+      <p>Пока здесь пусто...</p>
+    </div>
+  </div>
+
+  <!-- Навигация -->
+  <div class="navbar">
+    <div class="nav-btn active" onclick="showPage('play', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7v15h20V7L12 2zm0 2.18L18.5 8H5.5L12 4.18zM12 20v-6h8v6H12z"/></svg>
+      Играть
+    </div>
+    <div class="nav-btn" onclick="showPage('cases', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 10.9 12 11.5 12 13h-2v-.5c0-.8.45-1.5 1.17-2.18l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 10-4 0H8a4 4 0 118 0c0 .88-.36 1.68-.93 2.25z"/></svg>
+      Кейсы
+    </div>
+    <div class="nav-btn" onclick="showPage('profile', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8V22h19.2v-2.8c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      Профиль
+    </div>
+  </div>
+
+  <script>
+    function showPage(page, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page-${page}`).classList.add('active');
+
+      if (btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    const user = tg.initDataUnsafe?.user;
+
+    if (user) {
+      document.getElementById('user-name').innerText = user.username ? `@${user.username}` : `${user.first_name || ''} ${user.last_name || ''}`;
+      if (user.photo_url) {
+        document.getElementById('user-photo').src = user.photo_url;
+      }
+    } else {
+      document.getElementById('user-name').innerText = 'Гость';
+    }
+  </script>
+</body>
+</html>
